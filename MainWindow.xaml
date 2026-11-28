@@ -1,0 +1,48 @@
+<ui:FluentWindow x:Class="DicomDownloader.MainWindow"
+                 xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                 xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                 xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+                 xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+                 xmlns:ui="http://schemas.lepo.co/wpfui/2022/xaml"
+                 xmlns:views="clr-namespace:DicomDownloader.Views" 
+                 xmlns:viewmodels="clr-namespace:DicomDownloader.ViewModels" 
+                 d:DataContext="{d:DesignInstance Type=viewmodels:MainViewModel}"
+                 mc:Ignorable="d"
+                 Title="DICOM 下载器" Height="720" Width="1100"
+                 WindowStartupLocation="CenterScreen"
+                 ExtendsContentIntoTitleBar="True"
+                 WindowBackdropType="Mica"
+                 Loaded="OnWindowLoaded"
+                 Closing="OnWindowClosing">
+    <Grid Background="{DynamicResource ApplicationBackgroundBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <ui:TitleBar Grid.Row="0" Title="DICOM 下载器" />
+
+        <Grid Grid.Row="1">
+            <views:InstitutionPage x:Name="InstitutionPageHost" />
+            <views:LoginView x:Name="LoginViewHost" Visibility="Hidden" />
+            <views:DownloadView x:Name="DownloadViewHost" Visibility="Hidden" />
+        </Grid>
+
+        <StackPanel Grid.Row="2" Margin="0,0,0,8" HorizontalAlignment="Center">
+            <TextBlock HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}">
+                <Run Text="本工具完全免费开源，请勿倒卖！" />
+            </TextBlock>
+            <TextBlock HorizontalAlignment="Center" Foreground="{DynamicResource TextFillColorSecondaryBrush}" Margin="0,2,0,0">
+                <Run Text="欢迎在 GitHub 点亮 " />
+                <Hyperlink NavigateUri="https://github.com/kazutoiris/dicom-downloader" RequestNavigate="OnGitHubRequestNavigate">
+                    <Run Text="⭐ Star" FontWeight="Bold" />
+                </Hyperlink>
+                <Run Text=" 支持作者：" />
+                <Hyperlink NavigateUri="https://github.com/kazutoiris/dicom-downloader" RequestNavigate="OnGitHubRequestNavigate">
+                    <Run Text="kazutoiris/dicom-downloader" TextDecorations="Underline" />
+                </Hyperlink>
+            </TextBlock>
+        </StackPanel>
+    </Grid>
+</ui:FluentWindow>
